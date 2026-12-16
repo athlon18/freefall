@@ -75,9 +75,7 @@ public enum UpdateInstall {
         case refuse(String)
     }
 
-    public static let adhocNote = "This build is not notarized. Freefall checked the signed update manifest and the "
-        + "download's SHA-256 instead. After the restart, macOS will ask you to allow Screen Recording, "
-        + "Accessibility and Microphone again."
+    public static let adhocNote = L("This build is not notarized. Freefall checked the signed update manifest and the download's SHA-256 instead. After the restart, macOS will ask you to allow Screen Recording, Accessibility and Microphone again.")
 
     public static let runningBroken = "Your installed Freefall's signature does not verify; reinstall from the releases page."
 

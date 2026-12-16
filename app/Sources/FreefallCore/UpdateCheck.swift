@@ -82,7 +82,7 @@ public enum UpdateCheck {
         var error: String?
     }
 
-    public static let unreadable = "Freefall could not read the update check's answer. Try again later."
+    public static let unreadable = L("Freefall could not read the update check's answer. Try again later.")
 
     /// Parse the one JSON object `update check|download --json` prints. Any
     /// surprise is a plain failure, and an offer that is not strictly newer
@@ -177,7 +177,7 @@ public enum UpdateCheck {
         case waitForTask(String)
     }
 
-    public static let stopTaskFirst = "Stop the current task first. Freefall restarts to install the update."
+    public static let stopTaskFirst = L("Stop the current task first. Freefall restarts to install the update.")
 
     /// Restarting stops the brain and the session: never while a task runs.
     public static func installGate(taskRunning: Bool) -> InstallGate {
@@ -254,7 +254,7 @@ public enum UpdateCheck {
 
         public func check(current: String, timeout: TimeInterval = 60) -> Outcome {
             guard let d = run(UpdateCheck.checkArguments(current: current), timeout: timeout) else {
-                return .failed("The update check did not finish. Try again later.", releases: nil)
+                return .failed(L("The update check did not finish. Try again later."), releases: nil)
             }
             return UpdateCheck.parse(d, current: current)
         }
@@ -263,7 +263,7 @@ public enum UpdateCheck {
                              progress: @escaping (Int64, Int64) -> Void = { _, _ in }) -> Outcome {
             guard let d = run(UpdateCheck.downloadArguments(current: current, to: dir), timeout: timeout,
                               progress: progress) else {
-                return .failed("The download did not finish. Try again later.", releases: nil)
+                return .failed(L("The download did not finish. Try again later."), releases: nil)
             }
             return UpdateCheck.parse(d, current: current)
         }
